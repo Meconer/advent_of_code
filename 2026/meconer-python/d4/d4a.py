@@ -40,5 +40,5 @@ cnt = 0
 for line in lines:
     c = get_count(line)
     cnt += c
-    print(f"Total: {cnt}, Cnt: {c} - Line: {line}")
+    # print(f"Total: {cnt}, Cnt: {c} - Line: {line}")
 print(cnt)
