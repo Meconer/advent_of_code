@@ -15,13 +15,13 @@ for line in input:
         nodes[p1].add(p2)
         nodes[p2].add(p1)
 
+
 def find_corners(nodes):
     corners = set()
-    for node,conns in nodes.items():
+    for node, conns in nodes.items():
         if len(conns) == 2:
             corners.add(node)
     return corners
-    
 
 
 def find_dist(nodes, n1, n2):
@@ -42,15 +42,16 @@ def find_dist(nodes, n1, n2):
     return 0
 
 
-corners = find_corners(nodes)
+corners = list(find_corners(nodes))
+start_node, target = corners[:2]
 
 
 dists = {}
-int_nodes =list(corners)
+int_nodes = list(corners)
 
-for node_no1 in int_nodes: # type: ignore
+for node_no1 in int_nodes:  # type: ignore
     max_dist = 0
-    for node_no2 in int_nodes: # type: ignore
+    for node_no2 in int_nodes:  # type: ignore
         if node_no1 == node_no2:
             continue
         if (node_no2, node_no1) in dists:
@@ -60,4 +61,29 @@ for node_no1 in int_nodes: # type: ignore
         dists[(node_no1, node_no2)] = dist
 
 
-print(dists)
+start_node, target = min(dists, key=dists.get)  # type: ignore
+print(start_node, target)
+upper_row = {}
+q = deque([(0, start_node)])
+r = 0
+c = 0
+coords = {(0, 0): start_node}
+visited = set()
+visited.add(start_node)
+while q:
+    dist, node_id = q.popleft()
+    if node_id == target:
+        coords[(r, c + 1)] = node_id
+        break
+    neighbours = [n for n in nodes[node_id]]
+    c += 1
+    for neighbour in neighbours:
+        print(f"n: {neighbour} - {nodes[neighbour]}")
+        if neighbour in visited:
+            continue
+        visited.add(neighbour)
+        if len(nodes[neighbour]) == 3:
+            coords[(r, c)] = neighbour
+            q.append((dist + 1, neighbour))
+
+print(coords)
