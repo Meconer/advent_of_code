@@ -214,8 +214,6 @@ def get_candidates(neighbours):
     return []
 
 
-print_grid()
-
 deltas = {
     0: (-1, 0),
     1: (0, 1),
@@ -272,10 +270,10 @@ def is_adjacent(p1, p2):
 
 
 def get_squeezes(neighbours):
-    cn, bn = conn[neighbours[0]]
-    ce, be = conn[neighbours[1]]
-    cs, bs = conn[neighbours[2]]
-    cw, bw = conn[neighbours[3]]
+    _cn, bn = conn[neighbours[0]]
+    _ce, be = conn[neighbours[1]]
+    _cs, bs = conn[neighbours[2]]
+    _cw, bw = conn[neighbours[3]]
     if "S" in bn and "W" in be:
         return "7"
     if "S" in bn and "N" in bs:
@@ -318,8 +316,6 @@ while changed:
     undecided_count = 0
     for r in range(h):
         for c in range(w):
-            if c == 117 and r == 138 and not changed:
-                print("Here")
             # print_grid()
             # check_integrity()
             chrc = grid[r][c]
@@ -354,8 +350,5 @@ while changed:
                     grid[r][c] = cand
                     changed = True
     print(undecided_count)
-    print_grid()
+
 print(get_print_time())
-
-
-# 8485049296 too low
