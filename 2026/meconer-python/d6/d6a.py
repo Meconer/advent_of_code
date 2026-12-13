@@ -15,8 +15,13 @@ for line in input:
         nodes[p1].add(p2)
         nodes[p2].add(p1)
 
+print(len(nodes))
+
+node_dist_cache = {}
 
 def find_dist(nodes, n1, n2):
+    if (n1,n2) in node_dist_cache:
+        return node_dist_cache[(n1,n2)]
     q: deque[tuple[int, int]] = deque([(0, n1)])
     visited = set()
     while q:
@@ -25,6 +30,8 @@ def find_dist(nodes, n1, n2):
             continue
         visited.add(node)
         if n2 == node:
+            node_dist_cache[(n1,n2)]= dist
+            node_dist_cache[(n2,n1)]= dist
             return dist
 
         neighbours = nodes[node]
